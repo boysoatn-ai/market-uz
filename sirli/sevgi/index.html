@@ -2,203 +2,169 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sevgida siz qandaysiz? — Sirli Ikkimiz</title>
-<meta name="claude:search" content="Sevgida siz qandaysiz — o‘zbek tilidagi qisqa sevgi testi. Foydalanuvchi to‘rtta savolga javob beradi va Romantik, G‘amxo‘r, Sirli yoki Quvnoq natijasini oladi, so‘ng Telegram botiga o‘tadi. Qog‘oz uslubidagi iliq bej, bordo va pista rangli mobil sahifa; personality quiz, love test.">
-<meta name="description" content="4 savol, 30 soniya. Sevgida qanday ekaningizni bilib oling.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sevgida siz qandaysiz? Sirli Ikkimiz</title>
+<meta name="description" content="4 ta savolga javob bering va guldastangizni yig‘ing.">
 <meta property="og:title" content="Sevgida siz qandaysiz?">
-<meta property="og:description" content="4 savol, 30 soniya. Natijangizni bilib oling.">
+<meta property="og:description" content="4 ta savolga javob bering va guldastangizni yig‘ing.">
+<meta property="og:image" content="https://boysoatn-ai.github.io/market-uz/sirli/og.jpg">
 <meta name="theme-color" content="#F3E9D8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Lora:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 <style>
-  :root { --table:#F3E9D8; --ink:#3A1F25; --cream:#FFF9EE; --bordo:#7A2032; --bordo2:#872A3D; --bordo-dk:#5A1624;
-          --pista:#BFD198; --pista-dk:#56703C; --rose:#D4566A; --ochre:#E2A93B; }
-  * { box-sizing: border-box; margin: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { min-height: 100vh; min-height: 100dvh; background: var(--table); color: var(--ink);
-         font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         display: flex; justify-content: center; padding: 26px 20px calc(26px + env(safe-area-inset-bottom));
-         background-image: radial-gradient(circle at 25% 12%, rgba(255,250,238,.8), transparent 60%); }
-  main { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .screen { width: 100%; display: none; flex-direction: column; align-items: center; animation: in .32s ease both; }
-  .screen.on { display: flex; }
-  @keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .stamp { display: inline-block; background: var(--bordo); color: var(--cream); font-weight: 700; font-size: 16px;
-           padding: 9px 18px; border-radius: 10px; transform: rotate(-2deg); box-shadow: 3px 5px 10px rgba(58,31,37,.22); }
-  h1, h2 { font-family: Lora, Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.16; }
-  h1 { font-size: clamp(36px, 10.5vw, 46px); margin-top: 22px; }
-  h1 mark { background: var(--pista); color: inherit; padding: 0 10px; border-radius: 8px; display: inline-block; transform: rotate(-1deg); }
-  h2 { font-size: clamp(26px, 7.6vw, 32px); margin: 22px 0 20px; min-height: 2.3em; display: flex; align-items: center; }
-  .fan { display: flex; justify-content: center; margin: 30px 0 26px; height: 150px; }
-  .fan span { width: 96px; height: 132px; border-radius: 14px; margin: 0 -14px; display: grid; place-items: center;
-              font-family: Lora, Georgia, serif; font-weight: 700; font-size: 15px; box-shadow: 3px 6px 12px rgba(58,31,37,.22); }
-  .fan span:nth-child(1) { background: var(--bordo); color: var(--cream); transform: rotate(-12deg) translateY(10px); }
-  .fan span:nth-child(2) { background: var(--pista); transform: rotate(-4deg); }
-  .fan span:nth-child(3) { background: var(--ochre); transform: rotate(4deg); }
-  .fan span:nth-child(4) { background: var(--rose); color: var(--cream); transform: rotate(12deg) translateY(10px); }
-  .lead { font-size: 18px; font-weight: 500; margin-bottom: 22px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 66px;
-         padding: 14px 24px; border: 0; border-radius: 40px; background: var(--bordo2); color: var(--cream);
-         font: 700 21px "DM Sans", system-ui, sans-serif; text-decoration: none; cursor: pointer;
-         box-shadow: 0 7px 0 var(--bordo-dk), 4px 14px 18px rgba(58,31,37,.22);
-         transition: transform .1s ease, box-shadow .1s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  .btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--bordo-dk), 2px 5px 8px rgba(58,31,37,.2); }
-  .btn:focus-visible, .ans:focus-visible { outline: 3px solid var(--bordo); outline-offset: 3px; }
-  .bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin-top: 6px; }
-  .bar i { height: 8px; border-radius: 4px; background: rgba(122,32,50,.18); transition: background .25s ease; }
-  .bar i.done { background: var(--bordo); }
-  .count { font-size: 15px; font-weight: 600; opacity: .7; margin-top: 12px; }
-  .answers { width: 100%; display: grid; gap: 13px; }
-  .ans { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 70px; padding: 12px 18px;
-         background: var(--cream); color: var(--ink); font: 600 19px "DM Sans", system-ui, sans-serif; text-align: left;
-         border-radius: 20px; border: 3px solid transparent; cursor: pointer;
-         box-shadow: 0 2px 0 rgba(255,255,255,.7) inset, 4px 7px 14px rgba(58,31,37,.18);
-         transition: transform .12s ease, border-color .12s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  .ans::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 3px solid rgba(122,32,50,.5); }
-  .ans:hover { border-color: var(--ochre); }
-  .ans.picked { border-color: var(--bordo); transform: scale(.98); }
-  .ans.picked::before { background: var(--pista-dk); border-color: var(--pista-dk); box-shadow: inset 0 0 0 4px var(--cream); }
-  .res-label { font-size: 17px; font-weight: 600; margin-top: 20px; opacity: .8; }
-  .card { width: 210px; height: 280px; border-radius: 24px; margin: 16px 0 20px; display: flex; flex-direction: column;
-          align-items: center; justify-content: center; gap: 14px; transform: rotate(-3deg);
-          box-shadow: 5px 10px 20px rgba(58,31,37,.26); animation: flip .7s ease both; }
-  .card b { font-family: Lora, Georgia, serif; font-size: 32px; }
-  .card svg { width: 46px; height: 46px; }
-  @keyframes flip { from { transform: rotateY(90deg) rotate(-3deg); } to { transform: rotateY(0) rotate(-3deg); } }
-  .desc { font-size: 18px; line-height: 1.5; font-weight: 500; max-width: 32ch; }
-  .next { width: 100%; margin-top: 24px; padding: 20px 18px 22px; border-radius: 22px; background: rgba(255,249,238,.75);
-          box-shadow: 3px 6px 14px rgba(58,31,37,.12); }
-  .next h3 { font-family: Lora, Georgia, serif; font-size: 23px; line-height: 1.25; }
-  .next p { font-size: 16px; line-height: 1.5; margin: 10px 0 18px; font-weight: 500; }
-  .again { margin-top: 18px; background: none; border: 0; color: var(--bordo); font: 600 16px "DM Sans", system-ui, sans-serif;
-           text-decoration: underline; cursor: pointer; padding: 8px; }
-  footer { margin-top: auto; padding-top: 28px; font-size: 14px; line-height: 1.5; font-weight: 500; opacity: .85; }
-  footer a { color: inherit; }
-  .next .btn { font-size: 19px; padding: 14px 12px; gap: 8px; white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { .screen, .card { animation: none; } .btn, .ans, .bar i { transition: none; } }
+:root{--paper:#F3E9D8;--ink:#3A1F25;--cream:#FFF9EE;--wine:#7A2032;--wine-dk:#561322;--pista:#C6D6A2;--leaf:#6E8A4E;--soft:#6B4A50}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{min-height:100vh;min-height:100dvh;color:var(--ink);font:500 17px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:radial-gradient(120% 60% at 50% 0,#FFFAEF,transparent 70%),linear-gradient(#F3E9D8,#EFDCCF);display:flex;justify-content:center;
+ padding:18px 20px calc(22px + env(safe-area-inset-bottom));overflow-x:hidden}
+main{width:100%;max-width:430px;display:flex;flex-direction:column;text-align:center}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.18;text-wrap:balance}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.screen{display:none;flex-direction:column;align-items:center}.screen.on{display:flex}
+/* kirish */
+.env{width:min(100%,330px);margin:0 auto 4px;display:block;overflow:visible}
+h1{font-size:clamp(34px,10vw,42px)}h1 mark{background:var(--pista);color:inherit;padding:0 10px;border-radius:8px}
+.lead{margin:12px 0 20px;max-width:31ch}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:14px 16px;border:0;border-radius:999px;background:var(--wine);color:var(--cream);
+ font:700 20px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 var(--wine-dk);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--wine-dk)}
+.btn:focus-visible,.ans:focus-visible,.link:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.meta{margin-top:18px;font-size:15px;color:var(--soft)}
+/* savollar */
+.top{width:176px;height:172px;margin:0 auto}
+h2:focus{outline:none}h2{font-size:clamp(25px,7.2vw,30px);min-height:2.36em;display:flex;align-items:center;margin:4px 0 14px}
+.answers{width:100%;display:grid;gap:11px}
+.ans{display:flex;align-items:center;gap:13px;width:100%;min-height:64px;padding:8px 16px 8px 12px;text-align:left;background:var(--cream);color:var(--ink);
+ font:600 18px/1.3 "DM Sans",system-ui,sans-serif;border:2px solid #E8D8C4;border-radius:18px;cursor:pointer;transition:border-color .12s,background .12s,transform .12s}
+.ans svg{width:40px;height:40px;flex:none}
+.ans.picked{border-color:var(--wine);background:#fff;transform:scale(.985)}
+.count{font-size:15px;color:var(--soft);margin-top:14px}
+/* natija */
+.big{width:min(74vw,272px);aspect-ratio:176/172;margin:0 auto}
+.you{color:var(--soft);font-size:17px}
+#type{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(44px,13vw,56px);line-height:1.1;color:var(--wine);margin:2px 0 10px}
+#desc{font-size:18px;max-width:32ch}
+.ask{width:100%;margin:22px 0;padding:18px 18px 20px;background:var(--pista);border-radius:18px;text-align:left}
+.ask p{font-size:15px;margin-bottom:6px}.ask q{display:block;font:700 20px/1.35 Lora,Georgia,serif;quotes:"«" "»"}
+.invite h3{font-size:24px;margin-bottom:8px}.invite p{margin-bottom:18px}
+.link{background:none;border:0;color:var(--wine);font:600 17px "DM Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:12px;margin-top:10px;cursor:pointer}
+footer{margin-top:auto;padding-top:26px;font-size:13.5px;line-height:1.5;color:var(--soft)}footer a{color:inherit}
+/* harakat: gul ochilishi */
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom .55s cubic-bezier(.2,1.25,.4,1) both}
+@keyframes bloom{from{transform:scale(0) rotate(-50deg)}to{transform:none}}
+.stem{stroke-dasharray:140;animation:grow .4s ease-out both}@keyframes grow{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.bloom,.stem{animation:none}.btn,.ans{transition:none}}
 </style>
 </head>
 <body>
 <main>
-  <!-- 1. Kirish -->
-  <section class="screen on" id="s-start">
-    <span class="stamp">Sevgi testi</span>
-    <h1>Sevgida siz <mark>qandaysiz?</mark></h1>
-    <div class="fan" aria-hidden="true"><span>Romantik</span><span>G‘amxo‘r</span><span>Sirli</span><span>Quvnoq</span></div>
-    <p class="lead">4 savol · 30 soniya. To‘rt turdan qaysi biri sizniki?</p>
-    <button class="btn" id="start" type="button">Testni boshlash →</button>
-  </section>
+ <section class="screen on" id="s-start">
+  <svg class="env" id="env" viewBox="0 0 330 262" aria-hidden="true"></svg>
+  <h1>Sevgida siz <mark>qandaysiz?</mark></h1>
+  <p class="lead">Har javobingiz bitta gul. To‘rt savoldan keyin guldastangiz va natijangiz tayyor bo‘ladi.</p>
+  <button class="btn" id="start" type="button">Testni boshlash</button>
+  <p class="meta">4 savol, 30 soniya, bepul</p>
+ </section>
 
-  <!-- 2. Savollar -->
-  <section class="screen" id="s-quiz">
-    <div class="bar" id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <p class="count" id="count"></p>
-    <h2 id="q"></h2>
-    <div class="answers" id="answers"></div>
-  </section>
+ <section class="screen" id="s-quiz">
+  <svg class="top" id="bouquet" viewBox="0 0 176 172" role="img" aria-label="Guldasta"></svg>
+  <h2 id="q" tabindex="-1"></h2>
+  <div class="answers" id="answers"></div>
+  <p class="count" id="count"></p>
+ </section>
 
-  <!-- 3. Natija -->
-  <section class="screen" id="s-result">
-    <p class="res-label">Sevgida siz —</p>
-    <div class="card" id="card">
-      <svg viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0 12C-22 -4 -9 -17 0 -7C9 -17 22 -4 0 12Z" fill="currentColor"/></svg>
-      <b id="type"></b>
-    </div>
-    <p class="desc" id="desc"></p>
-    <div class="next">
-      <h3>Juftingiz-chi? U nimani xohlaydi?</h3>
-      <p>Juftingizni botga taklif qiling. «Ikkimiz ham xohlasak» o‘yinida har biringiz alohida tanlaysiz, faqat ikkalangizga mos kelgani ochiladi.</p>
-      <a class="btn go" id="bot" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">Telegramda davom etish →</a>
-    </div>
-    <button class="again" id="again" type="button">Testni qayta yechish</button>
-  </section>
+ <section class="screen" id="s-result">
+  <svg class="big" id="result" viewBox="0 0 176 172" role="img" aria-label="Siz yig‘gan guldasta"></svg>
+  <p class="you">Sevgida siz</p>
+  <h2 id="type" style="min-height:0;display:block" tabindex="-1"></h2>
+  <p id="desc"></p>
+  <div class="ask"><p>Bugun undan shuni so‘rang:</p><q id="ask"></q></div>
+  <div class="invite">
+   <h3>Uning guldastasi qanday bo‘larkin?</h3>
+   <p>Juftingizni botga taklif qiling. «Ikkimiz ham xohlasak» o‘yinida har biringiz alohida tanlaysiz, faqat ikkalangizga mos kelgani ochiladi.</p>
+   <a class="btn go" id="bot" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">Telegramda birga o‘ynash</a>
+  </div>
+  <button class="link" id="share" type="button">Testni unga yuborish</button>
+  <button class="link" id="again" type="button" style="margin-top:0">Qayta yechish</button>
+ </section>
 
-  <footer>Sirli Ikkimiz · <a class="go" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">@sirliikkimiz_bot</a><br>Reklama natijasini o‘lchash uchun Meta Pixel ishlatiladi. Javoblaringiz va natijangiz yuborilmaydi. <a href="../maxfiylik.html">Maxfiylik</a></footer>
+ <footer>Sirli Ikkimiz · <a class="go" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">@sirliikkimiz_bot</a><br>Reklama natijasini o‘lchash uchun Meta Pixel ishlatiladi. Javoblaringiz va natijangiz yuborilmaydi. <a href="../maxfiylik.html">Maxfiylik</a></footer>
 </main>
-
 <script>
-  // ---- Sozlamalar: bot manzili, savollar va natijalar shu yerda tahrirlanadi ----
-  // Manba: ?src=ad_love_ig2 (bot qoidasi: ad_ + 1-16 kichik harf, raqam, _)
-  var SRC = new URLSearchParams(location.search).get("src") || "ad_love_ig2";
-  if (!/^ad_[a-z0-9_]{1,16}$/.test(SRC)) SRC = "ad_love_ig2";
-  var BOT = "https://t.me/sirliikkimiz_bot?start=" + SRC;
-  // ---- Meta Pixel «Sirli Ikkimiz». Javob va natija turi yuborilmaydi. ----
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  var sent = {};
-  function ev(kind, name) { if (sent[name]) return; sent[name] = 1; try { fbq(kind, name, { content_name: SRC }); } catch (_) {} }
-  fbq("set", "autoConfig", false, "1511424324463898");
-  fbq("init", "1511424324463898"); fbq("track", "PageView"); ev("track", "ViewContent");
-  var TYPES = {
-    r: { name: "Romantik", key: "romantik", bg: "#7A2032", fg: "#FFF9EE",
-         desc: "Siz uchun sevgi — kichik lahzalar: kechki sayr, kutilmagan gul, iliq so‘z." },
-    g: { name: "G‘amxo‘r", key: "gamxor", bg: "#BFD198", fg: "#2C3A1A",
-         desc: "Siz sevgini ish bilan ko‘rsatasiz: e’tibor, g‘amxo‘rlik va doim yonida bo‘lish." },
-    s: { name: "Sirli", key: "sirli", bg: "#E2A93B", fg: "#3A1F25",
-         desc: "Ko‘nglingizdagini aytishga shoshilmaysiz — so‘zsiz tushunishlarini kutasiz." },
-    q: { name: "Quvnoq", key: "quvnoq", bg: "#D4566A", fg: "#FFF9EE",
-         desc: "Siz bilan zerikish yo‘q: hazil, o‘yin va har doim yangi g‘oyalar." }
-  };
-  var QUESTIONS = [
-    { q: "Ideal kechangiz qanday?",
-      a: [["Shahar bo‘ylab kechki sayr", "r"], ["Uyda birga kino", "g"], ["Kutilmagan syurpriz", "s"], ["Do‘stlar bilan shovqinli kecha", "q"]] },
-    { q: "Sevgingizni qanday bildirasiz?",
-      a: [["Chiroyli so‘zlar bilan", "r"], ["G‘amxo‘rlik bilan", "g"], ["Aytmasdan, ishora bilan", "s"], ["Hazil va kulgi bilan", "q"]] },
-    { q: "Undan nimani so‘rashga tortinasiz?",
-      a: [["Birga sayrga chiqishni", "r"], ["Ko‘proq vaqt ajratishni", "g"], ["Ko‘nglimdagini aytishni", "s"], ["Yangi narsa sinab ko‘rishni", "q"]] },
-    { q: "Juftingiz sizni qanday ta’riflaydi?",
-      a: [["Xayolparast", "r"], ["Mehribon", "g"], ["Sirli", "s"], ["Sho‘x", "q"]] }
-  ];
+// Manba: ?src=ad_love_ig2 (bot qoidasi: ad_ + 1-16 kichik harf, raqam, _)
+var SRC=new URLSearchParams(location.search).get("src")||"ad_love_ig2";
+if(!/^ad_[a-z0-9_]{1,16}$/.test(SRC))SRC="ad_love_ig2";
+var BOT="https://t.me/sirliikkimiz_bot?start="+SRC;
+// Meta Pixel «Sirli Ikkimiz». Faqat bosqichlar yuboriladi, javob va natija turi emas.
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+var sent={};function ev(k,n){if(sent[n])return;sent[n]=1;try{fbq(k,n,{content_name:SRC})}catch(_){}}
+fbq("set","autoConfig",false,"1511424324463898");fbq("init","1511424324463898");fbq("track","PageView");ev("track","ViewContent");
 
-  var step = 0, picks = [], busy = false;
-  function $(id) { return document.getElementById(id); }
-  function show(id) {
-    ["s-start", "s-quiz", "s-result"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
-    window.scrollTo(0, 0);
-  }
-  function result(p) {           // eng ko‘p tanlangan tur; teng bo‘lsa — birinchi tanlangani
-    var n = {}, best = p[0];
-    p.forEach(function (k) { n[k] = (n[k] || 0) + 1; });
-    p.forEach(function (k) { if (n[k] > n[best]) best = k; });
-    return best;
-  }
-  function render() {
-    var item = QUESTIONS[step];
-    $("count").textContent = (step + 1) + " / " + QUESTIONS.length;
-    $("q").textContent = item.q;
-    Array.prototype.forEach.call($("bar").children, function (el, i) { el.classList.toggle("done", i < step); });
-    var box = $("answers"); box.innerHTML = "";
-    item.a.forEach(function (pair) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "ans"; b.textContent = pair[0];
-      b.addEventListener("click", function () {
-        if (busy) return;
-        busy = true; b.classList.add("picked"); picks.push(pair[1]);
-        setTimeout(function () {
-          busy = false; step += 1;
-          if (step < QUESTIONS.length) { render(); } else { finish(); }
-        }, 260);
-      });
-      box.appendChild(b);
-    });
-  }
-  function finish() {
-    var t = TYPES[result(picks)];
-    $("type").textContent = t.name; $("desc").textContent = t.desc;
-    $("card").style.background = t.bg; $("card").style.color = t.fg;
-    ev("trackCustom", "TestTugadi");
-    show("s-result");
-  }
-  function begin() { step = 0; picks = []; busy = false; render(); show("s-quiz"); }
-  document.querySelectorAll("a.go").forEach(function (a) {
-    a.href = BOT;
-    a.addEventListener("click", function (e) { e.preventDefault(); ev("track", "Lead"); setTimeout(function () { location.href = BOT; }, 300); });
-  });
-  $("start").addEventListener("click", function () { ev("trackCustom", "TestBoshlandi"); begin(); });
-  $("again").addEventListener("click", begin);
+var TYPES={
+ r:{n:"Romantik",d:"Siz uchun sevgi kichik lahzalarda: kechki sayr, kutilmagan gul, vaqtida aytilgan iliq so‘z.",a:"Biz bilan bo‘lgan qaysi kunni yana bir marta yashagingiz keladi?"},
+ g:{n:"G‘amxo‘r",d:"Siz sevgini ish bilan ko‘rsatasiz. U charchaganini so‘zsiz sezasiz va yonida bo‘lasiz.",a:"Oxirgi marta qachon o‘zingizni chindan ham e’tiborda his qildingiz?"},
+ s:{n:"Sirli",d:"Ko‘nglingizdagini aytishga shoshilmaysiz. Sizni so‘zsiz tushungan odam yuragingizga yaqin bo‘ladi.",a:"Menga aytmoqchi bo‘lib, hali aytmagan gapingiz bormi?"},
+ q:{n:"Quvnoq",d:"Siz bor joyda kulgi bor. Oddiy kechani ham eslab yuradigan voqeaga aylantirasiz.",a:"Birga qilgan eng kulgili ishimiz qaysi edi?"}};
+var Q=[
+ ["Ideal kechangiz qanday?",[["Shahar bo‘ylab kechki sayr","r"],["Uyda birga kino","g"],["Kutilmagan syurpriz","s"],["Do‘stlar bilan shovqinli kecha","q"]]],
+ ["Sevgingizni qanday bildirasiz?",[["Chiroyli so‘zlar bilan","r"],["G‘amxo‘rlik bilan","g"],["Aytmasdan, ishora bilan","s"],["Hazil va kulgi bilan","q"]]],
+ ["Undan nimani so‘rashga tortinasiz?",[["Birga sayrga chiqishni","r"],["Ko‘proq vaqt ajratishni","g"],["Meni so‘zsiz tushunishini","s"],["Yangi narsani birga sinashni","q"]]],
+ ["Juftingiz sizni qanday ta’riflaydi?",[["Xayolparast","r"],["Mehribon","g"],["Sirli","s"],["Sho‘x","q"]]]];
+
+// ---- Gullar: har tur uchun alohida shakl ----
+function petals(n,rx,ry,d,c,off){var o="";for(var i=0;i<n;i++)o+='<ellipse cx="0" cy="'+(-d)+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" transform="rotate('+(360/n*i+(off||0))+')"/>';return o}
+var F={
+ r:petals(6,8.5,10,11,"#8E2438")+petals(5,7,8,6.5,"#A93349",20)+'<circle r="6" fill="#C24E62"/><path d="M-3 1a3.4 3.4 0 1 1 5 2.4" fill="none" stroke="#7A2032" stroke-width="1.6" stroke-linecap="round"/>',
+ g:petals(10,5.2,11,12,"#DCC7AE")+petals(10,4.2,10,12,"#FFFFFF")+petals(10,1.1,5,10,"#E9DCC6")+'<circle r="6.4" fill="#E2A93B"/>',
+ s:petals(5,8.5,11,10.5,"#E2A93B")+petals(5,3,7,8,"#C98A1E")+'<circle r="4.6" fill="#7A2032"/>',
+ q:petals(8,6.4,11,11,"#D4566A")+petals(8,3.4,6.5,7,"#EE93A0",22)+'<circle r="4.8" fill="#FFE3A8"/>'};
+function flower(k,x,y,s,delay,anim){return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+(anim?' class="bloom" style="animation-delay:'+delay+'s"':'')+'>'+F[k]+'</g></g>'}
+var P=[[56,56],[104,38],[136,72],[88,80]],K="88 142";
+function bouquet(el,arr,mode){ // mode: "last" faqat oxirgi gul ochiladi, "all" hammasi navbat bilan
+ var o="";
+ P.forEach(function(p,i){var on=i<arr.length,a=on&&(mode=="all"||i==arr.length-1);
+  o+='<path d="M'+p[0]+' '+p[1]+'Q'+(p[0]*.35+88*.65)+' '+(p[1]*.4+142*.6)+' '+K+'L'+(88-(p[0]-88)*.22)+' 166" fill="none" stroke="#6E8A4E" stroke-width="3" stroke-linecap="round"'+(on?(a?' class="stem" style="animation-delay:'+(mode=="all"?i*.12:0)+'s"':''):' opacity=".22"')+'/>';
+  if(!on)o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="none" stroke="#7A2032" stroke-opacity=".32" stroke-width="2" stroke-dasharray="4 5"/>'});
+ if(arr.length)o+='<path d="M80 122C58 120 46 106 44 94C62 96 76 106 80 122ZM97 120C112 118 126 108 132 98C114 96 100 106 97 120Z" fill="#8CA568"/>';
+ P.forEach(function(p,i){if(i<arr.length)o+=flower(arr[i],p[0],p[1],1.12,mode=="all"?.2+i*.14:.15,mode=="all"||i==arr.length-1)});
+ o+='<g'+(arr.length?'':' opacity=".3"')+'><path d="M88 142C74 130 62 134 64 143C66 152 80 149 88 142C102 130 114 134 112 143C110 152 96 149 88 142Z" fill="#7A2032"/><path d="M87 143L76 162M89 143L101 162" stroke="#7A2032" stroke-width="4.5" stroke-linecap="round"/><circle cx="88" cy="142" r="5" fill="#561322"/></g>';
+ el.innerHTML=o}
+function icon(k){return '<svg viewBox="-24 -24 48 48" aria-hidden="true">'+F[k]+'</svg>'}
+function $(i){return document.getElementById(i)}
+// Kirish: xat ichidan chiqqan guldasta
+(function(){var s=[["g",92,74,1.15],["r",138,46,1.35],["q",192,44,1.25],["s",238,76,1.15],["r",206,92,.95],["g",164,92,1.05],["q",120,108,.9]],o='';
+ s.forEach(function(f){o+='<path d="M'+f[1]+' '+f[2]+'Q'+(f[1]*.4+99)+' 130 165 190" stroke="#6E8A4E" stroke-width="3" fill="none"/>'});
+ o='<path d="M42 122L165 40L288 122V136H42Z" fill="#E3C7B4"/>'+o+'<path d="M112 132C84 128 66 112 62 96C86 98 106 112 112 132ZM222 130C246 128 264 114 270 98C246 98 226 110 222 130Z" fill="#8CA568"/>';
+ s.forEach(function(f,i){o+=flower(f[0],f[1],f[2],f[3],i*.08,true)});
+ o+='<path d="M42 120L165 200L288 120V240Q288 250 278 250H52Q42 250 42 240Z" fill="#FFF9EE"/><path d="M45 247L138 182M285 247L192 182" stroke="#E3CDB8" stroke-width="2.5"/><path d="M42 120L165 200L288 120" fill="none" stroke="#E3CDB8" stroke-width="2.5"/>'+
+ '<circle cx="165" cy="200" r="25" fill="#7A2032"/><circle cx="165" cy="200" r="19" fill="none" stroke="#A93349" stroke-width="2"/><path d="M165 211C149 200 153 189 160 189C163 189 165 192 165 194C165 192 167 189 170 189C177 189 181 200 165 211Z" fill="#FFF9EE"/>';
+ $("env").innerHTML=o})();
+
+var step=0,picks=[],busy=false;
+function show(i){["s-start","s-quiz","s-result"].forEach(function(s){$(s).classList.toggle("on",s===i)});window.scrollTo(0,0)}
+function best(p){var n={},b=p[0];p.forEach(function(k){n[k]=(n[k]||0)+1});p.forEach(function(k){if(n[k]>n[b])b=k});return b}
+function render(focus){
+ $("q").textContent=Q[step][0];$("count").textContent=(step+1)+" / 4";
+ var box=$("answers");box.innerHTML="";
+ Q[step][1].forEach(function(p){var b=document.createElement("button");b.type="button";b.className="ans";b.innerHTML=icon(p[1]);
+  b.appendChild(document.createTextNode(p[0]));
+  b.addEventListener("click",function(){if(busy)return;busy=true;b.classList.add("picked");picks.push(p[1]);bouquet($("bouquet"),picks,"last");ev("trackCustom","Savol"+(step+1));
+   setTimeout(function(){busy=false;step++;step<4?render(true):finish()},620)});
+  box.appendChild(b)});
+ if(focus)$("q").focus({preventScroll:true})}
+function finish(){var t=TYPES[best(picks)];$("type").textContent=t.n;$("desc").textContent=t.d;$("ask").textContent=t.a;show("s-result");bouquet($("result"),picks,"all");$("type").focus({preventScroll:true});ev("trackCustom","TestTugadi")}
+function begin(){step=0;picks=[];busy=false;bouquet($("bouquet"),picks);render();show("s-quiz")}
+$("start").addEventListener("click",function(){ev("trackCustom","TestBoshlandi");begin()});
+$("again").addEventListener("click",begin);
+$("share").addEventListener("click",function(){ev("trackCustom","Ulashildi");
+ var u=location.origin+location.pathname+"?src=ad_share_love",x="Sevgida siz qandaysiz? 4 savolga javob bering, keyin solishtiramiz.";
+ if(navigator.share)navigator.share({text:x,url:u}).catch(function(){});
+ else location.href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x)});
+document.querySelectorAll("a.go").forEach(function(a){a.href=BOT;a.addEventListener("click",function(e){e.preventDefault();ev("track","Lead");setTimeout(function(){location.href=BOT},300)})});
 </script>
 </body>
 </html>
