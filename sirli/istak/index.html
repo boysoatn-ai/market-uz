@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unga aytolmagan istaging bormi? Sirli Ikkimiz</title>
+<meta name="description" content="Har biringiz alohida tanlaysiz. Faqat ikkalangizga mos kelgani ochiladi.">
+<meta name="theme-color" content="#1A070D">
+<link rel="icon" href="../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#1A070D;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;color:#FBE6CF;font:500 18px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:radial-gradient(90% 46% at 50% 38%,#6E1F2A,rgba(75,16,31,.75) 45%,transparent 100%),#1A070D;padding:26px 20px calc(18px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font:700 clamp(31px,9vw,39px)/1.18 Lora,Georgia,serif;text-wrap:balance}h1 b{color:#FF8B72}
+svg{width:min(78vw,300px);height:auto;max-height:36vh;margin:12px 0 14px;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
+.f2{animation:light .9s .9s ease-out both,sway 3s 1.8s ease-in-out infinite}.g2{animation:glow .9s .9s ease-out both}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg) scaleY(1.05)}}
+@keyframes light{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}@keyframes glow{from{opacity:0}to{opacity:1}}
+p.t{max-width:29ch;margin-bottom:20px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border-radius:999px;background:#E23B45;background:linear-gradient(90deg,#D3264A,#E8493A);color:#fff;font-weight:700;font-size:22px;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{opacity:.88}.btn:focus-visible{outline:3px solid #FBE6CF;outline-offset:3px}
+.n{font-size:16px;margin-top:12px}
+footer{margin-top:auto;padding-top:20px;font-size:13px;color:#D9B9AE}footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){.flame,.f2,.g2{animation:none}}
+</style>
+</head>
+<body>
+<main>
+ <h1>Unga aytolmagan <b>istaging bormi?</b></h1>
+ <svg viewBox="0 0 300 240" aria-hidden="true">
+  <defs><radialGradient id="g"><stop offset="0" stop-color="#FF9A4D" stop-opacity=".6"/><stop offset="1" stop-color="#FF9A4D" stop-opacity="0"/></radialGradient>
+  <linearGradient id="w" x2="0" y2="1"><stop offset="0" stop-color="#FFE9CE"/><stop offset=".45" stop-color="#D9B7A0"/><stop offset="1" stop-color="#6B3A3C"/></linearGradient>
+  <g id="fl"><path d="M0-62C5-44 19-34 19-17C19-5 10 2 0 2C-10 2-19-5-19-17C-19-34-6-42 0-62Z" fill="#FF7A2F"/><path d="M0-42C4-30 12-23 12-12C12-4 7 1 0 1C-7 1-12-4-12-12C-12-23-4-28 0-42Z" fill="#FFB347"/><path d="M0-24C2-17 7-13 7-7C7-2 4 0 0 0C-4 0-7-2-7-7C-7-13-2-15 0-24Z" fill="#FFF1C9"/></g></defs>
+  <circle cx="104" cy="62" r="92" fill="url(#g)"/><circle class="g2" cx="196" cy="62" r="92" fill="url(#g)"/>
+  <rect x="87" y="92" width="34" height="146" rx="6" fill="url(#w)"/><rect x="179" y="92" width="34" height="146" rx="6" fill="url(#w)"/>
+  <path d="M104 94V84M196 94V84" stroke="#3A1414" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(104 86)"><use class="flame" href="#fl"/></g><g transform="translate(196 86)"><use class="flame f2" href="#fl"/></g>
+ </svg>
+ <p class="t">Har biringiz alohida tanlaysiz. Faqat ikkalangizga mos kelgani ochiladi.</p>
+ <a class="btn go" id="bot" href="https://t.me/sirliikkimiz_bot?start=ad_wish_ig4">Botga o‘tish</a>
+ <p class="n">Telegramda, bepul</p>
+ <footer>Sirli Ikkimiz. Sahifada Meta Pixel bor. <a href="../maxfiylik.html">Maxfiylik</a></footer>
+</main>
+<script>
+var SRC=new URLSearchParams(location.search).get("src")||"ad_wish_ig4";
+if(!/^ad_[a-z0-9_]{1,16}$/.test(SRC))SRC="ad_wish_ig4";
+var BOT="https://t.me/sirliikkimiz_bot?start="+SRC;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+var sent={};function ev(n){if(sent[n])return;sent[n]=1;try{fbq("track",n,{content_name:SRC})}catch(_){}}
+fbq("set","autoConfig",false,"1511424324463898");fbq("init","1511424324463898");fbq("track","PageView");ev("ViewContent");
+var a=document.getElementById("bot");a.href=BOT;
+a.addEventListener("click",function(e){e.preventDefault();ev("Lead");setTimeout(function(){location.href=BOT},300)});
+</script>
+</body>
+</html>
