@@ -42,13 +42,12 @@ h2:focus{outline:none}h2{font-size:clamp(25px,7.2vw,30px);min-height:2.36em;disp
 .ans.picked{border-color:var(--wine);background:#fff;transform:scale(.985)}
 .count{font-size:15px;color:var(--soft);margin-top:14px}
 /* natija */
-.big{width:min(74vw,272px);aspect-ratio:176/172;margin:0 auto}
+.big{width:min(58vw,30vh,230px);min-width:150px;aspect-ratio:176/172;margin:0 auto}
 .you{color:var(--soft);font-size:17px}
 #type{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(44px,13vw,56px);line-height:1.1;color:var(--wine);margin:2px 0 10px}
 #desc{font-size:18px;max-width:32ch}
-.ask{width:100%;margin:22px 0;padding:18px 18px 20px;background:var(--pista);border-radius:18px;text-align:left}
-.ask p{font-size:15px;margin-bottom:6px}.ask q{display:block;font:700 20px/1.35 Lora,Georgia,serif;quotes:"«" "»"}
-.invite h3{font-size:24px;margin-bottom:8px}.invite p{margin-bottom:18px}
+.dock{width:100%;padding:14px 0 16px;margin-top:14px}
+.hook{font:700 20px/1.3 Lora,Georgia,serif;margin-bottom:12px;text-wrap:balance}
 .link{background:none;border:0;color:var(--wine);font:600 17px "DM Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:12px;margin-top:10px;cursor:pointer}
 footer{margin-top:auto;padding-top:26px;font-size:13.5px;line-height:1.5;color:var(--soft)}footer a{color:inherit}
 /* harakat: gul ochilishi */
@@ -63,9 +62,9 @@ footer{margin-top:auto;padding-top:26px;font-size:13.5px;line-height:1.5;color:v
  <section class="screen on" id="s-start">
   <svg class="env" id="env" viewBox="0 0 330 262" aria-hidden="true"></svg>
   <h1>Sevgida siz <mark>qandaysiz?</mark></h1>
-  <p class="lead">Har javobingiz bitta gul. To‘rt savoldan keyin guldastangiz va natijangiz tayyor bo‘ladi.</p>
+  <p class="lead">4 ta savolga javob bering, guldastangizni yig‘ing.</p>
   <button class="btn" id="start" type="button">Testni boshlash</button>
-  <p class="meta">4 savol, 30 soniya, bepul</p>
+  <p class="meta">30 soniya, bepul</p>
  </section>
 
  <section class="screen" id="s-quiz">
@@ -80,17 +79,15 @@ footer{margin-top:auto;padding-top:26px;font-size:13.5px;line-height:1.5;color:v
   <p class="you">Sevgida siz</p>
   <h2 id="type" style="min-height:0;display:block" tabindex="-1"></h2>
   <p id="desc"></p>
-  <div class="ask"><p>Bugun undan shuni so‘rang:</p><q id="ask"></q></div>
-  <div class="invite">
-   <h3>Uning guldastasi qanday bo‘larkin?</h3>
-   <p>Juftingizni botga taklif qiling. «Ikkimiz ham xohlasak» o‘yinida har biringiz alohida tanlaysiz, faqat ikkalangizga mos kelgani ochiladi.</p>
-   <a class="btn go" id="bot" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">Telegramda birga o‘ynash</a>
+  <div class="dock">
+   <p class="hook">Juftingiz-chi? U siz bilan bir xil narsani xohlaydimi?</p>
+   <a class="btn go" id="bot" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">Telegramda bilib olish</a>
   </div>
   <button class="link" id="share" type="button">Testni unga yuborish</button>
   <button class="link" id="again" type="button" style="margin-top:0">Qayta yechish</button>
  </section>
 
- <footer>Sirli Ikkimiz · <a class="go" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">@sirliikkimiz_bot</a><br>Reklama natijasini o‘lchash uchun Meta Pixel ishlatiladi. Javoblaringiz va natijangiz yuborilmaydi. <a href="../maxfiylik.html">Maxfiylik</a></footer>
+ <footer>Sirli Ikkimiz · <a class="go" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">@sirliikkimiz_bot</a><br>Sahifada Meta Pixel bor, javoblaringiz yuborilmaydi. <a href="../maxfiylik.html">Maxfiylik</a></footer>
 </main>
 <script>
 // Manba: ?src=ad_love_ig2 (bot qoidasi: ad_ + 1-16 kichik harf, raqam, _)
@@ -105,10 +102,10 @@ var sent={};function ev(k,n){if(sent[n])return;sent[n]=1;try{fbq(k,n,{content_na
 fbq("set","autoConfig",false,"1511424324463898");fbq("init","1511424324463898");fbq("track","PageView");ev("track","ViewContent");
 
 var TYPES={
- r:{n:"Romantik",d:"Siz uchun sevgi kichik lahzalarda: kechki sayr, kutilmagan gul, vaqtida aytilgan iliq so‘z.",a:"Biz bilan bo‘lgan qaysi kunni yana bir marta yashagingiz keladi?"},
- g:{n:"G‘amxo‘r",d:"Siz sevgini ish bilan ko‘rsatasiz. U charchaganini so‘zsiz sezasiz va yonida bo‘lasiz.",a:"Oxirgi marta qachon o‘zingizni chindan ham e’tiborda his qildingiz?"},
- s:{n:"Sirli",d:"Ko‘nglingizdagini aytishga shoshilmaysiz. Sizni so‘zsiz tushungan odam yuragingizga yaqin bo‘ladi.",a:"Menga aytmoqchi bo‘lib, hali aytmagan gapingiz bormi?"},
- q:{n:"Quvnoq",d:"Siz bor joyda kulgi bor. Oddiy kechani ham eslab yuradigan voqeaga aylantirasiz.",a:"Birga qilgan eng kulgili ishimiz qaysi edi?"}};
+ r:{n:"Romantik",d:"Siz uchun sevgi kichik lahzalarda: kechki sayr, kutilmagan gul, vaqtida aytilgan iliq so‘z."},
+ g:{n:"G‘amxo‘r",d:"Siz sevgini ish bilan ko‘rsatasiz. U charchaganini so‘zsiz sezasiz va yonida bo‘lasiz."},
+ s:{n:"Sirli",d:"Ko‘nglingizdagini aytishga shoshilmaysiz. Sizni so‘zsiz tushungan odam yuragingizga yaqin bo‘ladi."},
+ q:{n:"Quvnoq",d:"Siz bor joyda kulgi bor. Oddiy kechani ham eslab yuradigan voqeaga aylantirasiz."}};
 var Q=[
  ["Ideal kechangiz qanday?",[["Shahar bo‘ylab kechki sayr","r"],["Uyda birga kino","g"],["Kutilmagan syurpriz","s"],["Do‘stlar bilan shovqinli kecha","q"]]],
  ["Sevgingizni qanday bildirasiz?",[["Chiroyli so‘zlar bilan","r"],["G‘amxo‘rlik bilan","g"],["Aytmasdan, ishora bilan","s"],["Hazil va kulgi bilan","q"]]],
@@ -156,7 +153,7 @@ function render(focus){
    setTimeout(function(){busy=false;step++;step<4?render(true):finish()},620)});
   box.appendChild(b)});
  if(focus)$("q").focus({preventScroll:true})}
-function finish(){var t=TYPES[best(picks)];$("type").textContent=t.n;$("desc").textContent=t.d;$("ask").textContent=t.a;show("s-result");bouquet($("result"),picks,"all");$("type").focus({preventScroll:true});ev("trackCustom","TestTugadi")}
+function finish(){var t=TYPES[best(picks)];$("type").textContent=t.n;$("desc").textContent=t.d;show("s-result");bouquet($("result"),picks,"all");$("type").focus({preventScroll:true});ev("trackCustom","TestTugadi")}
 function begin(){step=0;picks=[];busy=false;bouquet($("bouquet"),picks);render();show("s-quiz")}
 $("start").addEventListener("click",function(){ev("trackCustom","TestBoshlandi");begin()});
 $("again").addEventListener("click",begin);
