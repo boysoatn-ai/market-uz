@@ -3,67 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sirli Ikkimiz — 3 savollik test</title>
-<meta name="description" content="Juftliklar uchun Telegram o‘yini: 3 savol, 1 daqiqa, kulgili natija.">
-<meta name="theme-color" content="#231a45">
+<title>Sirli Ikkimiz: 3 savollik test</title>
+<meta name="description" content="Telegramdagi bepul test: 3 ta savolga javob bering va natijangizni biling.">
+<meta property="og:title" content="Sirli Ikkimiz: 3 savollik test">
+<meta property="og:description" content="3 ta savolga javob bering va natijangizni biling.">
+<meta property="og:image" content="https://boysoatn-ai.github.io/market-uz/sirli/og.jpg">
+<meta name="theme-color" content="#141030">
+<link rel="icon" href="logo.jpg">
 <style>
-  :root{--pink:#ffb0c8;--cream:#fff3d6;--ink:#1b1433}
-  *{box-sizing:border-box;margin:0}
-  html,body{height:100%}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
-    background:linear-gradient(180deg,#141030 0%,#2b2160 55%,#6b4a8a 85%,#c77a9a 100%);
-    min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 22px}
-  main{width:100%;max-width:420px;text-align:center}
-  .moon{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;box-shadow:-14px 6px 0 0 var(--cream);transform:rotate(-20deg)}
-  .brand{font-size:14px;letter-spacing:.04em;opacity:.85;margin-bottom:22px}
-  .brand b{color:var(--pink)}
-  h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:40px;line-height:1.1;color:var(--cream);margin-bottom:14px}
-  p.lead{font-size:18px;line-height:1.45;opacity:.92;margin-bottom:26px}
-  .bubble{display:inline-block;background:var(--cream);color:var(--ink);font-weight:600;font-size:20px;padding:12px 20px;border-radius:18px 18px 18px 4px;margin-bottom:22px}
-  ul{list-style:none;padding:0;margin:0 0 28px;text-align:left;display:grid;gap:10px}
-  li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;font-size:16px}
-  a.cta{display:block;background:var(--pink);color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;padding:17px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(255,176,200,.35)}
-  a.cta:active{transform:scale(.98)}
-  .note{font-size:12px;opacity:.6;margin-top:16px;line-height:1.4}
+:root{--pink:#ffb0c8;--cream:#fff3d6;--ink:#1b1433}
+*{box-sizing:border-box;margin:0}
+html{background:#141030}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100vh;min-height:100dvh;
+ background:linear-gradient(180deg,#141030,#2b2160 55%,#5d4384 88%,#8f5b8f);display:flex;justify-content:center;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;margin-bottom:26px}
+.brand img{width:38px;height:38px;border-radius:50%}
+h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(30px,9vw,38px);line-height:1.14;color:var(--cream);margin-bottom:10px;text-wrap:balance}
+.lead{font-size:17px;line-height:1.45;margin-bottom:22px}
+a.card{display:block;color:inherit;text-decoration:none;background:rgba(255,255,255,.09);border-radius:20px;padding:18px 16px 16px;margin-bottom:20px}
+.step{font-size:14px;color:var(--pink);margin-bottom:8px}
+.q{font-size:18px;line-height:1.4;font-weight:600;margin-bottom:14px}
+.o{display:block;background:rgba(20,16,48,.55);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.35;margin-top:8px}
+.cta{display:block;background:var(--pink);color:var(--ink);text-align:center;text-decoration:none;font-weight:700;font-size:19px;padding:17px 16px;border-radius:999px}
+.cta:active,.card:active{opacity:.85}
+a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.sub{text-align:center;font-size:15px;line-height:1.45;margin-top:12px}
+h2{font-size:17px;margin:30px 0 10px}
+.res{display:flex;flex-wrap:wrap;gap:8px}
+.res span{background:rgba(255,255,255,.12);border-radius:999px;padding:8px 14px;font-size:15px}
+footer{font-size:13px;line-height:1.5;margin-top:32px;color:#e9dff2}
+footer a{color:inherit}
 </style>
 </head>
 <body>
 <main>
-  <div class="moon" aria-hidden="true"></div>
-  <div class="brand">💗 <b>Sirli Ikkimiz</b> · Telegram</div>
-  <div class="bubble">Uyg‘oqmisan?</div>
-  <h1>Siz qaysi turdasiz?</h1>
-  <p class="lead">3 ta savol, 1 daqiqa. Javob bering va natijangizni biling. Keyin sherigingizga yuborib, solishtiring.</p>
-  <ul>
-    <li>🌙 Tungi xabarga qanday javob berasiz?</li>
-    <li>☂️ Bitta soyabon ostida yo‘lni uzaytirasizmi?</li>
-    <li>💬 Mehringizni qanday ko‘rsatasiz?</li>
-  </ul>
-  <a class="cta" id="go" href="https://t.me/sirliikkimiz_bot?start=ad_night_ig1">Telegramda testni boshlash</a>
-  <p class="note">Bepul. Anketa va ro‘yxatdan o‘tish yo‘q. Sahifa reklama samaradorligini o‘lchash uchun Meta Pixel ishlatadi.</p>
+  <div class="brand"><img src="logo.jpg" alt="">Sirli Ikkimiz</div>
+  <h1 id="h">Siz qaysi turdasiz?</h1>
+  <p class="lead" id="l"></p>
+  <a class="card go" id="card" href="https://t.me/sirliikkimiz_bot?start=ad_night_ig1"></a>
+  <a class="cta go" href="https://t.me/sirliikkimiz_bot?start=ad_night_ig1">Telegramda testni boshlash</a>
+  <p class="sub">Bepul. Anketa to‘ldirish shart emas.</p>
+  <h2>Natijangiz qaysi biri bo‘ladi?</h2>
+  <div class="res" id="r"></div>
+  <footer>Sahifa reklama natijasini o‘lchash uchun Meta Pixel ishlatadi. Test javoblaringiz bu sahifaga va Metaga yuborilmaydi. <a href="maxfiylik.html">Maxfiylik</a></footer>
 </main>
 <script>
-  // Manba belgisi: ?src=ad_night_ig1 (botdagi qoida: ad_ + 1–16 kichik harf, raqam, _)
-  var src = new URLSearchParams(location.search).get("src") || "ad_night_ig1";
-  if (!/^ad_[a-z0-9_]{1,16}$/.test(src)) src = "ad_night_ig1";
-  var link = "https://t.me/sirliikkimiz_bot?start=" + src;
-  var btn = document.getElementById("go");
-  btn.href = link;
+// Matnlar botdagi testlarning birinchi savollaridan olingan (src/quiz.py)
+var T={
+ night:{h:"Tunda «Uyg‘oqmisan?» deb yozsa…",l:"3 ta savolga javob bering va qaysi turdaligingizni biling.",
+  q:"Sizga yozmay qo‘ygan inson yarim tunda birdan «Uyg‘oqmisan?» deb yozdi. Nima qilasiz?",
+  o:["📲 Darrov «Ha, tinchlikmi?» deb yozaman","😏 «Kim so‘rayapti?» deb hazillashaman","🌙 Ertalab javob beraman"],
+  r:["📲 Ochiq yurak","😏 Shirin hazilkash","🌙 Shoshmaydigan","🎲 Kayfiyatga qarab"]},
+ step:{h:"Birinchi qadamni kim tashlaydi?",l:"3 ta savolga javob bering va o‘z uslubingizni biling.",
+  q:"Sizga yoqadigan inson kafega kirib, yon stolga o‘tirdi. Nima qilasiz?",
+  o:["👋 Borib salom beraman","👀 Ko‘zimiz to‘qnashganda jilmayib qo‘yaman","📖 Kitobimga qarab, u gap ochishini kutaman"],
+  r:["👋 Dadil","😉 Ishora ustasi","🕰 Sabr bilan kutuvchi","🎭 Kayfiyatiga qarab"]},
+ care:{h:"Mehringizni qanday ko‘rsatasiz?",l:"3 ta savolga javob bering va mehringiz qaysi turda ekanini biling.",
+  q:"Yaqin insoningiz «Bugun juda charchadim» dedi. Nima qilasiz?",
+  o:["💬 Gapini tinglayman","☕ Choy tayyorlayman","😄 Kuldiraman"],
+  r:["💬 Tinglovchi","☕ G‘amxo‘r","😄 Kayfiyat ustasi","🌈 Uch xil mehr"]},
+ gift:{h:"Sovg‘ani qanday tanlaysiz?",l:"3 ta savolga javob bering va qanday sovg‘a ustasi ekaningizni biling.",
+  q:"Yaqin insoningizning tug‘ilgan kuniga bir hafta qoldi. Nimadan boshlaysiz?",
+  o:["📝 «Shuni xohlardim» deganini eslayman","✂️ O‘z qo‘lim bilan nimadir yasayman","🎟 Birga boradigan joy izlayman"],
+  r:["📝 Eslab qoluvchi","✂️ Qo‘li gul","🎟 Xotira ulashuvchi","🎁 Syurprizchi"]}
+};
+var src=new URLSearchParams(location.search).get("src")||"ad_night_ig1";
+if(!/^ad_[a-z0-9_]{1,16}$/.test(src))src="ad_night_ig1";
+var t=T[src.split("_")[1]]||T.night,$=function(i){return document.getElementById(i)};
+function el(c,x){var e=document.createElement("span");e.className=c;e.textContent=x;return e}
+$("h").textContent=t.h;$("l").textContent=t.l;
+var s=document.createElement("div");s.className="step";s.textContent="1-savol";
+var q=document.createElement("div");q.className="q";q.textContent=t.q;$("card").append(s,q);
+t.o.forEach(function(x){$("card").append(el("o",x))});
+t.r.forEach(function(x){$("r").append(el("",x))});
+var link="https://t.me/sirliikkimiz_bot?start="+src;
 
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq("init", "1511424324463898");
-  fbq("track", "PageView");
-  fbq("track", "ViewContent", { content_name: src });
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq("init","1511424324463898");fbq("track","PageView");fbq("track","ViewContent",{content_name:src});
 
-  btn.addEventListener("click", function (e) {
-    e.preventDefault();
-    var done = false;
-    function next(){ if (!done) { done = true; location.href = link; } }
-    if (window.fbq) fbq("track", "Lead", { content_name: src }, { eventID: src + "-" + Date.now() + "-" + Math.random().toString(36).slice(2,8) });
-    setTimeout(next, 350);
-  });
+var sent=false;
+document.querySelectorAll("a.go").forEach(function(a){a.href=link;a.addEventListener("click",function(e){
+  e.preventDefault();
+  if(!sent){sent=true;try{fbq("track","Lead",{content_name:src},{eventID:src+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)})}catch(_){}}
+  setTimeout(function(){location.href=link},300);
+})});
 </script>
 </body>
 </html>
