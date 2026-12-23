@@ -42,12 +42,15 @@ h2:focus{outline:none}h2{font-size:clamp(25px,7.2vw,30px);min-height:2.36em;disp
 .ans.picked{border-color:var(--wine);background:#fff;transform:scale(.985)}
 .count{font-size:15px;color:var(--soft);margin-top:14px}
 /* natija */
-.big{width:min(58vw,30vh,230px);min-width:150px;aspect-ratio:176/172;margin:0 auto}
+.big{width:min(34vw,17vh,140px);min-width:92px;aspect-ratio:176/172;margin:0 auto}
 .you{color:var(--soft);font-size:17px}
-#type{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(44px,13vw,56px);line-height:1.1;color:var(--wine);margin:2px 0 10px}
-#desc{font-size:18px;max-width:32ch}
-.dock{width:100%;padding:14px 0 16px;margin-top:14px}
-.hook{font:700 20px/1.3 Lora,Georgia,serif;margin-bottom:12px;text-wrap:balance}
+#type{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(38px,11vw,48px);line-height:1.1;color:var(--wine);margin:0 0 6px}
+#desc{font-size:16.5px;line-height:1.42;max-width:35ch}
+.next{width:100%;margin-top:16px;padding:18px 16px 16px;background:var(--cream);border:2px solid #E8D8C4;border-radius:22px}
+.next h3{font-size:clamp(23px,6.6vw,27px)}
+.next p{font-size:16px;line-height:1.42;margin-top:8px}
+.next .ask{font:italic 600 18px/1.35 Lora,Georgia,serif;color:var(--wine);margin:10px 0 14px;text-wrap:balance}
+.next .note{font-size:14.5px;color:var(--soft);margin-top:14px}
 .link{background:none;border:0;color:var(--wine);font:600 17px "DM Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:12px;margin-top:10px;cursor:pointer}
 footer{margin-top:auto;padding-top:26px;font-size:13.5px;line-height:1.5;color:var(--soft)}footer a{color:inherit}
 /* harakat: gul ochilishi */
@@ -79,9 +82,12 @@ footer{margin-top:auto;padding-top:26px;font-size:13.5px;line-height:1.5;color:v
   <p class="you">Sevgida siz</p>
   <h2 id="type" style="min-height:0;display:block" tabindex="-1"></h2>
   <p id="desc"></p>
-  <div class="dock">
-   <p class="hook">Juftingiz-chi? U siz bilan bir xil narsani xohlaydimi?</p>
-   <a class="btn go" id="bot" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">Telegramda bilib olish</a>
+  <div class="next">
+   <h3>Juftingiz sizni qanchalik biladi?</h3>
+   <p>Siz javob tanlaysiz, u topishga urinadi. Masalan:</p>
+   <p class="ask">«Og‘ir kundan keyin uyga qaytdingiz. Sizga eng kerak narsa nima?»</p>
+   <a class="btn go" id="bot" href="https://t.me/sirliikkimiz_bot?start=ad_love_ig2">Juftim bilan o‘ynash</a>
+   <p class="note">Telegram botda, 3 raund, bepul. Juftingizni havola orqali taklif qilasiz.</p>
   </div>
   <button class="link" id="share" type="button">Testni unga yuborish</button>
   <button class="link" id="again" type="button" style="margin-top:0">Qayta yechish</button>
